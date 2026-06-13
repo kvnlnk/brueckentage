@@ -5,6 +5,20 @@
 import { isWeekend, dateStr, addDays, formatDayNameWithDate, dayName } from './utils.js';
 import { holidaySet, holidayCache } from './api.js';
 
+/** Check if a range of consecutive free days includes at least one public holiday */
+function anyHolidayInRange(from, count, hSet) {
+  if (count === 0) return false;
+  const dir = count > 0 ? 1 : -1;
+  for (let i = 0; i < Math.abs(count); i++) {
+    const d = addDays(from, dir * (i + 1));
+    const dt = new Date(d);
+    if (hSet.has(d) && !isWeekend(dt.getFullYear(), dt.getMonth(), dt.getDate())) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Count consecutive free days (weekends + holidays) from a date going left */
 function countFreeLeft(fromStr, hSet) {
   const d = new Date(fromStr);
@@ -97,7 +111,11 @@ export function findBridgeOpportunities(year, state) {
       const leftFree = countFreeLeft(addDays(ds, -1), hSet);
       const rightFree = countFreeRight(addDays(ds, 1), hSet);
 
-      if (leftFree > 0 || rightFree > 0) {
+      // Only count as a bridge if it connects to at least one public holiday,
+      // not just a weekend (every Friday would be a "bridge" otherwise)
+      const hasHolidayLeft = anyHolidayInRange(ds, -leftFree, hSet);
+      const hasHolidayRight = anyHolidayInRange(ds, rightFree, hSet);
+      if (hasHolidayLeft || hasHolidayRight) {
         opportunities.push({
           type: 'single',
           vacationDays: [ds],

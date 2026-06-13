@@ -1,47 +1,101 @@
-# 🏖️ Brückentage — Urlaubs-Optimierer
+# 🏖️ brueckentage
 
-**Finde die besten Brückentage für jedes deutsche Bundesland.**
+**Finde die besten Brückentage für jedes deutsche Bundesland. Minimale Urlaubstage → maximale freie Zeit.**
 
-Minimale Urlaubstage → maximale freie Zeit. Wähle dein Bundesland + Jahr, sieh alle Feiertage auf einen Blick, und lass dir die effizientesten Brückentage berechnen.
+---
 
-## Features
+## 🤖 Fully Vibecoded with Hermes Agent
 
-- **Alle 16 Bundesländer** — korrekte, bundeslandspezifische Feiertage
-- **Jahre 2026–2028** — vorausschauend planen
-- **Jahreskalender** — 12 Monate auf einen Blick mit Feiertagen + Brückentagen
-- **Brückentag-Detektor** — findet automatisch die besten Brückentage, sortiert nach Effizienz
-- **Urlaubs-Optimierer** — gib deine Urlaubstage ein → bekomme den optimalen Plan
-- **Dark Retro Design** — mobil-first, monospace, warme Farben
-- **Share per Link** — URL-Hash (#NI/2027) speichert Bundesland + Jahr
+This project was built entirely through natural language conversations with [Hermes Agent](https://hermes-agent.nousresearch.com) — an autonomous AI coding assistant. From architecture to deployment, every line of code was generated, tested, and shipped via chat prompts.
 
-## Verwendung
+---
 
-```
-Open in browser → Bundesland wählen → fertig
-```
+## ✨ Features
 
-Oder URL direkt: `brueckentage.de/#BY/2027`
+- **🗺️ Alle 16 Bundesländer** — Korrekte, bundeslandspezifische Feiertage inkl. regionaler Besonderheiten (Frauentag in BE/MV, Reformationstag in NI/HB/HH/NW etc.)
+- **📅 Jahre 2026–2028** — Vorausschauend planen mit Daten von [feiertage-api.de](https://feiertage-api.de)
+- **📆 Jahreskalender** — 12 Monate auf einen Blick mit farbigen Markierungen für Feiertage, Brückentage und Wochenenden
+- **🧩 Brückentag-Detektor** — Automatische Erkennung aller Brückentage, sortiert nach Effizienz (freie Tage pro Urlaubstag)
+- **⚡ Urlaubs-Optimierer** — Gib deine Urlaubstage ein → bekomme den optimalen Plan mit maximierter freier Zeit
+- **🔗 Share per Link** — URL-Hash speichert Bundesland + Jahr (`#NI/2027`)
+- **📱 Mobile-First** — Optimiert für Smartphone und Desktop
+- **🌙 Warm Utility Design** — Fraunces Serif + Burnt Orange + Noise Texture
 
-## Funktionsweise
+---
 
-Die App ruft Feiertage von der kostenlosen API [feiertage-api.de](https://feiertage-api.de) ab. Die API wird nur einmal pro Jahr geladen und im Browser gecacht (localStorage). Alle Berechnungen laufen clientseitig — kein Backend, keine Cookies.
+## 🛠️ Tech Stack
 
-Der **Brückentag-Detektor** scannt jeden Werktag des Jahres und prüft, ob ein Tag frei (Feiertag/Wochenende) ist. Wenn das Nehmen eines Urlaubstages eine freie Periode verbindet, wird er als Brückentag erkannt und mit einer Effizienz bewertet.
+| Layer         | Technology    |
+|---------------|---------------|
+| Framework     | Vanilla JS (ES2020) |
+| Bundler       | Vite 6        |
+| Testing       | Vitest        |
+| Design        | Warm Utility Workshop (frontend-design skill) |
+| Datenquelle   | [feiertage-api.de](https://feiertage-api.de) (kein API-Key) |
+| Hosting       | Vercel (Static) |
 
-Der **Urlaubs-Optimierer** wählt die besten nicht-überlappenden Brückentage aus, um bei einer gegebenen Anzahl Urlaubstage die maximale freie Zeit zu erreichen.
+---
 
-## Deployment
+## 🚀 Deployment
 
 ```bash
+# 1. Repo erstellen
+gh repo create brueckentage --public --source=. --push
+
+# 2. Bei Vercel deployen
 vercel --prod
 ```
 
-Oder einfach das `index.html` auf jeden statischen Host schieben.
+Dann live unter: `brueckentage.vercel.app`
 
-## Datenquellen
+Oder eigenes Domain: `vercel domain add brueckentage.de`
 
-- Feiertage: [feiertage-api.de](https://feiertage-api.de) (Open Data)
+---
 
-## Lizenz
+## 🧪 Tests
+
+```bash
+npm test
+```
+
+- **Unit tests** für den Brückentag-Detektor, Optimizer und Date-Utilities
+- Testet: Brückentag-Erkennung, Effizienz-Scoring, Optimierer (greedy, Überlappungen, Edge Cases)
+- Kein API-Call in Tests (eingebettete Testdaten)
+
+---
+
+## 📁 Project Structure
+
+```
+brueckentage/
+├── index.html                     # Einstieg (HTML-Struktur)
+├── package.json
+├── vite.config.js
+├── src/
+│   ├── main.js                    # App-Einstieg + Event-Binding
+│   ├── styles/main.css            # Warm Utility Workshop Theme
+│   ├── lib/
+│   │   ├── utils.js               # Datums-Formatierung, Konstanten
+│   │   ├── api.js                 # Feiertage-API + localStorage-Cache
+│   │   ├── bridges.js             # Brückentag-Erkennung (Algorithmus)
+│   │   └── optimizer.js           # Urlaubs-Optimierer (Greedy)
+│   └── components/
+│       ├── calendar.js            # Kalender-Rendering (12 Monate)
+│       ├── bridgeList.js          # Brückentag-Listen-Rendering
+│       └── optimizerView.js       # Optimizer-Ergebnis-Rendering
+├── tests/
+│   ├── bridges.test.js
+│   ├── optimizer.test.js
+│   └── utils.test.js
+└── README.md
+```
+
+---
+
+## 📄 License
 
 MIT
+
+---
+
+<p align="center">Made with ❤️ by <a href="https://github.com/kvnlnk">kvnlnk</a></p>

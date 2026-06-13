@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { isWeekend, dateStr, addDays, formatDayNameWithDate, dayName } from './utils.js';
-import { holidaySet } from './api.js';
+import { holidaySet, holidayCache } from './api.js';
 
 /** Count consecutive free days (weekends + holidays) from a date going left */
 function countFreeLeft(fromStr, hSet) {

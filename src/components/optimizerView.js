@@ -19,9 +19,9 @@ export function renderOptimizerResult(plan, vacationDays) {
   }
 
   const totalFree = plan.reduce((s, o) => s + o.totalFreeDays, 0);
-  const usedDays = plan.reduce((s, o) => s + o.vacationDaysUsed, 0);
-  const avgEff = (totalFree / usedDays).toFixed(1);
-  const remaining = vacationDays - usedDays;
+  const usedDays = plan.reduce((s, o) => s + (o.vacationDaysUsed ?? o.vacationCount), 0);
+  const avgEff = usedDays > 0 ? (totalFree / usedDays).toFixed(1) : '0.0';
+  const remaining = Math.max(0, vacationDays - usedDays);
 
   let html = '<div class="optimizer-result">';
 
@@ -40,7 +40,7 @@ export function renderOptimizerResult(plan, vacationDays) {
     const range = formatDateRange(opp.freeStart, opp.freeEnd);
     const detail = opp.type === 'double' ? '2 Tage frei nehmen' : '1 Tag frei nehmen';
     const eff = `${opp.efficiency.toFixed(1)}×`;
-    const sub = `${opp.totalFreeDays} frei · ${opp.vacationDaysUsed} Urlaubstag${opp.vacationDaysUsed > 1 ? 'e' : ''}`;
+    const sub = `${opp.totalFreeDays} frei · ${opp.vacationDaysUsed ?? opp.vacationCount} Urlaubstag${(opp.vacationDaysUsed ?? opp.vacationCount) > 1 ? 'e' : ''}`;
 
     html += `
       <div class="plan-item">

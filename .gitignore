@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Output
+dist/
+out/
+
+# Secrets
+.env
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Vercel
+.vercel

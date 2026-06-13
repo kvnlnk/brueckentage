@@ -24,6 +24,24 @@ const optimizerSection = $('optimizerSection');
 const optimizerResult = $('optimizerResult');
 const vacationInput = $('vacationDays');
 const optimizeBtn = $('optimizeBtn');
+const themeToggle = $('themeToggle');
+
+// ---- Theme ----
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('brueckentage_theme', theme); } catch (_) {}
+}
+
+// Default to light, respect saved preference
+const savedTheme = (() => {
+  try { return localStorage.getItem('brueckentage_theme'); } catch (_) {}
+})();
+setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'light' ? 'dark' : 'light');
+});
 
 let currentState = 'NI';
 let currentYear = 2027;
